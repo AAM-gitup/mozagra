@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحصول على المذكرة</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    max-width:600px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    margin-top:0;
+}
+
+.conditions{
+    text-align:right;
+    margin:20px 0;
+    line-height:1.7;
+}
+
+input[type="text"]{
+    padding:8px;
+    width:80%;
+    margin-top:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#25D366;
+    border:none;
+    color:white;
+    padding:12px 20px;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h2>شروط الحصول على المذكرة</h2>
+
+<div class="conditions">
+<p>قبل الحصول على المذكرة يجب الموافقة على الشروط التالية:</p>
+<ul>
+<li>أتعهد بعدم بيع هذه المذكرة أو إعادة نشرها أو استخدامها لتحقيق ربح شخصي.</li>
+<li>أتعهد باستخدام المذكرة للدراسة الشخصية فقط.</li>
+<li>سعر المذكرة <b>20 جنيه</b> فقط وهو سعر رمزي مقابل الوقت والجهد المبذول في إعدادها.</li>
+</ul>
+</div>
+
+<label>
+<input type="checkbox" id="agree">
+أوافق على جميع الشروط
+</label>
+
+<br><br>
+
+<label>
+ادخل اسمك الكامل:
+<br>
+<input type="text" id="username" placeholder="مثال: أحمد محمد">
+</label>
+
+<br>
+
+<button id="whatsappBtn" disabled>
+التواصل على واتساب لشراء المذكرة
+</button>
+
+</div>
+
+<script>
+const checkbox = document.getElementById("agree");
+const button = document.getElementById("whatsappBtn");
+const usernameInput = document.getElementById("username");
+
+function toggleButton(){
+    button.disabled = !(checkbox.checked && usernameInput.value.trim() !== "");
+}
+
+checkbox.addEventListener("change", toggleButton);
+usernameInput.addEventListener("input", toggleButton);
+
+button.onclick = function(){
+
+    const name = usernameInput.value.trim();
+    if(!name) return alert("يرجى إدخال اسمك الكامل.");
+
+    const today = new Date();
+    const dateStr = `${today.getDate()} / ${today.getMonth()+1} / ${today.getFullYear()}`;
+
+    const message = encodeURIComponent(
+`أقر أنا ${name} بأنني قرأت وفهمت جميع الشروط الخاصة بالحصول على المذكرة، وأتعهد بما يلي:
+
+1- أتعهد بعدم بيع هذه المذكرة، أو إعادة نشرها، أو استخدامها لأي غرض تجاري أو ربح شخصي.
+2- أتعهد باستخدام المذكرة للدراسة الشخصية فقط.
+3- أقر بأن أي انتهاك لهذه الشروط يعتبر خرقًا للعقد وأحق صاحب المذكرة في اتخاذ الإجراءات القانونية ضدي بما في ذلك المطالبة بالتعويض.
+4- بإرسالي لهذه الرسالة أو تأكيد الموافقة على الشروط، أقر بموافقتي الكاملة على جميع البنود أعلاه وأقر بصحة هذا الالتزام.
+
+تاريخ الإرسال: ${dateStr}
+الاسم: ${name}`
+    );
+
+    window.open("https://wa.me/201066212354?text=" + message);
+}
+</script>
+
+</body>
+</html>

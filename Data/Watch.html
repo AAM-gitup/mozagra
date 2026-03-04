@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شرح الرياضيات الصف الثالث الاعدادي</title>
+    <link rel="stylesheet" href="../mainstyle.css"></head>
+</head>
+<body>
+    <div class="container">
+        <h1>شرح الرياضيات الثالث الاعدادي</h1>
+         <iframe id="ytplayer" width="560" height="315" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</body>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const videoId = params.get("VideoId");
+
+    if(videoId && videoId != "null") {
+        document.getElementById("ytplayer").src =
+        "https://www.youtube.com/embed/" + videoId;
+    } else {
+        window.location.href = "../index.html"
+    }
+</script>
+</html>
